@@ -102,24 +102,32 @@ body {
     }
   }
 
-  #window-controls {
-    @apply flex gap-2;
+  .window-controls {
+    @apply flex flex-none gap-2;
+
+    button {
+      @apply size-3.5 rounded-full border-0 p-0 cursor-pointer;
+    }
 
     .close {
-      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+      @apply bg-[#ff6157];
     }
 
     .minimize {
-      @apply size-3.5 rounded-full bg-[#ffc030];
+      @apply bg-[#ffc030];
     }
 
     .maximize {
-      @apply size-3.5 rounded-full bg-[#2acb42];
+      @apply bg-[#2acb42];
     }
   }
 
   #window-header {
     @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+
+    .window-header-spacer {
+      @apply w-14;
+    }
   }
 
   #safari {

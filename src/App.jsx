@@ -5,7 +5,8 @@ import {Draggable } from "gsap/Draggable";
 import Doc from "#Components/Doc.jsx"
 import Navbar from "#Components/Navbar.jsx"
 import Welcome from "#Components/Welcome.jsx"
-import { Terminal } from "#windows";
+import { Resume, Terminal } from "#windows";
+import {Safari} from "#windows";
 
 const App = () => {
   return (
@@ -14,6 +15,8 @@ const App = () => {
     <Welcome />
     <Doc />
     <Terminal />
+    <Safari />
+    <Resume />
    </main>
   )
 }

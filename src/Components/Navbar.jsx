@@ -1,7 +1,9 @@
 import dayjs from "dayjs"
 import { navIcons, navLinks } from "#constants"
+import useWindowStore from "#store/windows.js"
 
 const Navbar = () => {
+  const {openWindow } = useWindowStore();
   const safeNavLinks = Array.isArray(navLinks) ? navLinks : []
   const safeNavIcons = Array.isArray(navIcons) ? navIcons : []
 
@@ -10,9 +12,9 @@ const Navbar = () => {
         <img src="/images/logo.svg" alt="Logo" />
         <p className="font-bold">Anshuman's Portfolio </p>
         <ul>
-            {safeNavLinks.map(({ id, name }) => (
-                <li key={id}>
-                   <p>{name ?? "Untitled"}</p>
+            {safeNavLinks.map(({ id, name, type }) => (
+                <li key={id} onClick={() => openWindow(type)}>
+                    <p>{name }</p>
                 </li>
             ))}
         </ul>

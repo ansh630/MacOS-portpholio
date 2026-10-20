@@ -1,5 +1,6 @@
 import React from 'react'
 import windowWrapper from '#hoc/windowWrapper.jsx'
+import WindowControls from '#Components/windowscontrol.jsx'
 import { Check, Flag } from 'lucide-react'
 import { techStack } from '#constants'
 
@@ -7,8 +8,9 @@ const Terminal = () => {
   return (
     <>
       <div id="window-header">
-        <windowscontrol target="terminal"/>
+        <WindowControls target="terminal" />
         <h2>Tech Stack</h2>
+        <div className="window-header-spacer" aria-hidden="true" />
       </div>
 
       <div className="techstack">

@@ -30,6 +30,7 @@ const WindowWrapper = (Component, windowKey) => {
 
 		const [draggable] = Draggable.create(el, {
 			type: "x,y",
+			trigger: "#window-header",
 			cursor: "grab",
 			activeCursor: "grabbing",
 			onPress: () => focusWindow(windowKey),
