@@ -129,7 +129,7 @@ const socials = [
     text: "Github",
     icon: "/icons/github.svg",
     bg: "#f4656b",
-    link: "https://github.com/JavaScript-Mastery-Pro",
+    link: "https://github.com/ansh630",
   },
   {
     id: 2,
@@ -222,15 +222,28 @@ const WORK_LOCATION = {
     // ▶ Project 1
     {
       id: 5,
-      name: "Nike Ecommerce Website Application",
+      name: "Websites",
       icon: "/images/folder.png",
       kind: "folder",
       position: "top-10 left-5", // icon position inside Finder
       windowPosition: "top-[5vh] left-5", // optional: Finder window position
       children: [
         {
+          id: 5,
+      name: "Agrisence",
+      icon: "/images/folder.png",
+      kind: "folder",
+      position: "top-10 left-5", // icon position inside Finder
+      windowPosition: "top-[5vh] left-5", // optional: Finder window position
+      children: [
+   
+        
+      
+        {
+
+          
           id: 1,
-          name: "Nike Project.txt",
+          name: "AgriSence.txt",
           icon: "/images/txt.png",
           kind: "file",
           fileType: "txt",
@@ -271,8 +284,7 @@ const WORK_LOCATION = {
         },
       ],
     },
-
-    // ▶ Project 2
+        // ▶ Project 2
     {
       id: 6,
       name: "AI Resume Analyzer",
@@ -377,6 +389,69 @@ const WORK_LOCATION = {
         },
       ],
     },
+      ],
+    },
+    {
+      id: 6,
+      name: "Graphic Designs",
+      icon: "/images/folder.png",
+      kind: "folder",
+       position: "top-10 right-60",
+      windowPosition: "top-[20vh] left-7", // optional: Finder window position
+      children: [
+   {
+      id: 1,
+      name: "me.png",
+      icon: "/images/image.png",
+      kind: "file",
+      fileType: "img",
+      position: "top-10 left-5",
+      imageUrl: "/images/adrian.jpg",
+    },
+    {
+      id: 2,
+      name: "casual-me.png",
+      icon: "/images/image.png",
+      kind: "file",
+      fileType: "img",
+      position: "top-28 right-72",
+      imageUrl: "/images/adrian-2.jpg",
+    },
+    {
+      id: 3,
+      name: "conference-me.png",
+      icon: "/images/image.png",
+      kind: "file",
+      fileType: "img",
+      position: "top-52 left-80",
+      imageUrl: "/images/adrian-3.jpeg",
+    },
+      ]
+    },
+
+    {
+      id: 7,
+      name: "Video Editing",
+      icon: "/images/folder.png",
+      kind: "folder",
+       position: "top-10 right-25",
+      windowPosition: "top-[20vh] left-7", // optional: Finder window position
+      children: [
+        {
+           id: 1,
+          name: "Shree Sanatan1.mp4",
+          icon: "/images/Video%201.png",
+          kind: "file",
+          fileType: "video",
+          href: "/Video/Demo.mp4",
+          position: "top-10 left-5",
+        },
+        
+        
+      ]
+    },
+
+
   ],
 };
 
@@ -498,6 +573,7 @@ const WINDOW_CONFIG = {
   terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  videofile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
 };
 
 export { INITIAL_Z_INDEX, WINDOW_CONFIG };

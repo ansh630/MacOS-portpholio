@@ -1,7 +1,7 @@
 import WindowWrapper from "#hoc/windowWrapper.jsx";
 import WindowControls from "#Components/windowscontrol.jsx";
 import { Download } from "lucide-react";
-import { pdfjs } from 'react-pdf';
+import { Document, Page, pdfjs } from 'react-pdf';
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -13,7 +13,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 const Resume = () => {
   return (
     <>
-      <div id="window-header"></div>
+      <div id="window-header">
       <WindowControls target="resume" />
       <h2>Resume.pdf</h2>
 
@@ -25,6 +25,14 @@ const Resume = () => {
       >
         <Download className="icon" />
       </a>
+      </div>
+    <Document file="/files/resume.pdf">
+      <Page
+        pageNumber={1}
+        renderTextLayer
+        renderAnnotationLayer
+      />
+    </Document>
     </>
   );
 }
