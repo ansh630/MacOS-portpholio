@@ -140,11 +140,11 @@ const socials = [
     link: "https://jsmastery.com/",
   },
   {
-    id: 3,
-    text: "Twitter/X",
-    icon: assetPath("icons/twitter.svg"),
-    bg: "#ff866b",
-    link: "https://x.com/jsmasterypro",
+    //id: 3,
+   // text: "Twitter/X",
+    //icon: "/icons/twitter.svg",
+//    bg: "#ff866b",
+  //  link: "https://x.com/jsmasterypro",
   },
   {
     id: 4,
@@ -440,14 +440,49 @@ const WORK_LOCATION = {
       children: [
         {
            id: 1,
-          name: "Shree Sanatan1.mp4",
+          name: "Shree Sanatan1",
           icon: assetPath("images/Video%201.png"),
           kind: "file",
           fileType: "video",
           href: assetPath("Video/Demo.mp4"),
           position: "top-10 left-5",
         },
-        
+        {
+           id: 2,
+          name: "Shree Sanatan2",
+          icon: assetPath("Video/Shtree Sanatan 2.png"),
+          kind: "file",
+          fileType: "video",
+          href: assetPath("Video/Shree Sanatan 2.mp4"),
+          position: "top-10 left-45",
+        },
+         {
+           id: 3,
+          name: "Bill Board",
+          icon: assetPath("Video/Bill Board.png"),
+          kind: "file",
+          fileType: "video",
+          href: assetPath("Video/Bill Board.mp4"),
+          position: "top-10 left-85",
+        },
+         {
+           id: 4,
+          name: "Event Intro",
+          icon: assetPath("Video/Ivent Intro.png"),
+          kind: "file",
+          fileType: "video",
+          href: assetPath("Video/Event Intro.mp4"),
+          position: "top-45 left-5",
+        },
+         {
+           id: 5,
+          name: "Mudra Base",
+          icon: assetPath("Video/Mudra Base.png"),
+          kind: "file",
+          fileType: "video",
+          href: assetPath("Video/Mudra Base.mp4"),
+          position: "top-45 left-45",
+        },
         
       ]
     },
