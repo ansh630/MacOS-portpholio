@@ -5,6 +5,9 @@ import { dirname, resolve } from 'path';
 import{ fileURLToPath } from 'url';
 
 export default defineConfig({
+  // GitHub Pages serves project sites from /<repository>/, which is supplied
+  // by the Pages deployment workflow. Local builds continue to use /.
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

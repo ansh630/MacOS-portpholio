@@ -2,6 +2,7 @@ import WindowWrapper from "#hoc/windowWrapper.jsx";
 import WindowControls from "#Components/windowscontrol.jsx";
 import { Download } from "lucide-react";
 import { Document, Page, pdfjs } from 'react-pdf';
+import { assetPath } from "../utils/assets.js";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -18,7 +19,7 @@ const Resume = () => {
       <h2>Resume.pdf</h2>
 
       <a
-        href="/files/resume.pdf"
+        href={assetPath("files/resume.pdf")}
         download="Resume.pdf"
         className="cursor-pointer"
         title="Download Resume"
@@ -26,7 +27,7 @@ const Resume = () => {
         <Download className="icon" />
       </a>
       </div>
-    <Document file="/files/resume.pdf">
+    <Document file={assetPath("files/resume.pdf")}>
       <Page
         pageNumber={1}
         renderTextLayer

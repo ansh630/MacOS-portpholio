@@ -1,6 +1,7 @@
 import dayjs from "dayjs"
 import { navIcons, navLinks } from "#constants"
 import useWindowStore from "#store/windows.js"
+import { assetPath } from "../utils/assets.js"
 
 const Navbar = () => {
   const {openWindow } = useWindowStore();
@@ -9,7 +10,7 @@ const Navbar = () => {
 
   return <nav>
     <div>
-        <img src="/images/logo.svg" alt="Logo" />
+        <img src={assetPath("images/logo.svg")} alt="Logo" />
         <p className="font-bold">Anshuman's Portfolio </p>
         <ul>
             {safeNavLinks.map(({ id, name, type }) => (
@@ -24,7 +25,7 @@ const Navbar = () => {
         <ul>
             {safeNavIcons.map(({ id, img }) => (
                 <li key={id}>
-                    <img src={img || "/icons/file.svg"} className="icon-hover" alt={`icon-${id}`} />
+                    <img src={img || assetPath("icons/file.svg")} className="icon-hover" alt={`icon-${id}`} />
                 </li>
             ))}
         </ul>

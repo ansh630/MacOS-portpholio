@@ -5,6 +5,7 @@ import { dockApps } from "#constants";
 import gsap from "gsap";
 
 import useWindowStore from "#store/windows.js";
+import { assetPath } from "../utils/assets.js";
 
 const Doc = () => {
    const { openWindow, closeWindow, windows} = useWindowStore();
@@ -70,7 +71,7 @@ const Doc = () => {
                             data-tooltip-delay-show={150}
                             disabled={!canOpen}
                             onClick={() => toggleApp({ id, canOpen })}>
-                            <img src={'/images/' + icon} alt={name}
+                            <img src={assetPath(`images/${icon}`)} alt={name}
                                 loading='lazy'
                                 className={`dock-icon ${canOpen ? '' : 'opacity-60'}`} />
                         </button>
