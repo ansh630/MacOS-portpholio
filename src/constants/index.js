@@ -250,10 +250,10 @@ const WORK_LOCATION = {
           fileType: "txt",
           position: "top-5 left-10",
           description: [
-            "The Nike eCommerce website is a sleek and modern platform designed for shopping the latest Nike collections.",
-            "Instead of a simple online store, it delivers an immersive experience with bold visuals, interactive product displays, and smooth navigation.",
-            "Think of it like walking into a flagship Nike store—but right from your phone or laptop.",
-            "It's built with Next.js and Tailwind, ensuring fast performance, responsive design, and a clean, premium look.",
+            "AgriSence is a smart farming platform that uses AI to help farmers make better decisions.",
+            "Instead of relying on guesswork, farmers can get real-time insights on crop health, soil conditions, and weather patterns.",
+            "Think of it like having a digital farm assistant—helping you grow more efficiently and sustainably.",
+            "It’s built with Next.js and Tailwind, so it’s fast, responsive, and easy to use on any device.",
           ],
         },
         {
@@ -286,7 +286,7 @@ const WORK_LOCATION = {
       ],
     },
         // ▶ Project 2
-    {
+   /* {
       id: 6,
       name: "AI Resume Analyzer",
       icon: assetPath("images/folder.png"),
@@ -389,7 +389,7 @@ const WORK_LOCATION = {
           position: "top-60 right-20",
         },
       ],
-    },
+    },*/
       ],
     },
     {
@@ -400,7 +400,7 @@ const WORK_LOCATION = {
        position: "top-10 right-60",
       windowPosition: "top-[20vh] left-7", // optional: Finder window position
       children: [
-   {
+  /* {
       id: 1,
       name: "me.png",
       icon: assetPath("images/image.png"),
@@ -426,7 +426,7 @@ const WORK_LOCATION = {
       fileType: "img",
       position: "top-52 left-80",
       imageUrl: assetPath("images/adrian-3.jpeg"),
-    },
+    },*/
       ]
     },
 
@@ -498,7 +498,7 @@ const ABOUT_LOCATION = {
   icon: assetPath("icons/info.svg"),
   kind: "folder",
   children: [
-    {
+   /* {
       id: 1,
       name: "me.png",
       icon: assetPath("images/image.png"),
@@ -540,7 +540,7 @@ const ABOUT_LOCATION = {
         "I’m big on clean UI, good UX, and writing code that doesn’t need a search party to debug.",
         "Outside of dev work, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
       ],
-    },
+    },*/
   ],
 };
 
