@@ -81,21 +81,18 @@ const blogPosts = [
     date: "Sep 2, 2025",
     title:
       "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
-    image: assetPath("images/blog1.png"),
     link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it",
   },
   {
     id: 2,
     date: "Aug 28, 2025",
     title: "The Ultimate Guide to Mastering Three.js for 3D Development",
-    image: assetPath("images/blog2.png"),
     link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development",
   },
   {
     id: 3,
     date: "Aug 15, 2025",
     title: "The Ultimate Guide to Mastering GSAP Animations",
-    image: assetPath("images/blog3.png"),
     link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations",
   },
 ];
@@ -525,7 +522,7 @@ const ABOUT_LOCATION = {
       fileType: "txt",
       position: "top-60 left-5",
       subtitle: "Meet the Developer Behind the Code",
-      image: assetPath("images/adrian.jpg"),
+      image: assetPath("images/gal3.jpeg"),
       description: [
         "Hi, I’m Anshuman—a multidisciplinary creative and developer specializing in video editing, graphic design, and web development. My work lives at the intersection of motion, visuals, and code. By combining these three disciplines, I help brands and creators take an idea from an initial visual concept to engaging video content and a fully functional, responsive website. Whether I’m cutting high-retention edits, designing standout graphics, or building clean user interfaces, my goal is to craft cohesive digital experiences that leave a lasting impression."
       ],
@@ -558,26 +555,7 @@ const TRASH_LOCATION = {
   name: "Trash",
   icon: assetPath("icons/trash.svg"),
   kind: "folder",
-  children: [
-    {
-      id: 1,
-      name: "trash1.png",
-      icon: assetPath("images/image.png"),
-      kind: "file",
-      fileType: "img",
-      position: "top-10 left-10",
-      imageUrl: assetPath("images/trash-1.png"),
-    },
-    {
-      id: 2,
-      name: "trash2.png",
-      icon: assetPath("images/image.png"),
-      kind: "file",
-      fileType: "img",
-      position: "top-40 left-80",
-      imageUrl: assetPath("images/trash-2.png"),
-    },
-  ],
+  children: [],
 };
 
 export const locations = {
