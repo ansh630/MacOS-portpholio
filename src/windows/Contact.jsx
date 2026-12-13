@@ -1,7 +1,8 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import WindowControls from "#Components/windowscontrol.jsx";
 import WindowWrapper from "#hoc/windowWrapper.jsx";
 import { socials } from "#constants";
+import { assetPath } from "../utils/assets.js";
 
 const githubProfile = socials.find(
   (social) => social?.text === "Github" && social.link,
@@ -18,7 +19,7 @@ const Contact = () => {
 
       <div className="contact-content">
         <p className="contact-eyebrow">GET IN TOUCH</p>
-        <h3>Let’s connect.</h3>
+        <h3>Let's connect.</h3>
         <p className="contact-description">
           For collaborations, questions, or opportunities, visit my GitHub profile.
         </p>
@@ -31,7 +32,7 @@ const Contact = () => {
             rel="noreferrer noopener"
           >
             <span className="contact-link-icon" aria-hidden="true">
-              <Github size={24} />
+              <img src={assetPath("icons/github.svg")} alt="" className="size-6" />
             </span>
             <span className="contact-link-label">
               <strong>GitHub</strong>
