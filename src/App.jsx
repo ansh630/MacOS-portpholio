@@ -5,7 +5,7 @@ import {Draggable } from "gsap/Draggable";
 import Doc from "#Components/Doc.jsx"
 import Navbar from "#Components/Navbar.jsx"
 import Welcome from "#Components/Welcome.jsx"
-import { Finder, ImgFile, Resume, Terminal, TxtFile } from "#windows";
+import { Contact, Finder, ImgFile, Resume, Terminal, TxtFile } from "#windows";
 import {Safari} from "#windows";
 
 const App = () => {
@@ -17,6 +17,7 @@ const App = () => {
     <Terminal />
     <Safari />
     <Resume />
+    <Contact />
     <Finder />
     <TxtFile />
     <ImgFile />

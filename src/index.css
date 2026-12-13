@@ -221,29 +221,56 @@ body {
   }
 
   #contact {
-    @apply max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply absolute bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    top: clamp(5rem, 18vh, 9rem);
+    left: max(1rem, calc((100vw - 38rem) / 2));
+    width: min(38rem, calc(100vw - 2rem));
 
     h2 {
       @apply font-bold text-sm text-center w-full;
     }
 
     h3 {
-      @apply text-xl font-semibold;
+      @apply text-2xl font-semibold text-gray-900;
     }
 
-    ul {
-      @apply flex items-center gap-3;
+    .contact-content {
+      @apply p-7 sm:p-9;
+    }
 
-      li {
-        @apply rounded-lg p-3 w-60 hover:-translate-y-0.5 hover:scale-105 origin-center transition-all duration-300;
+    .contact-eyebrow {
+      @apply mb-2 text-xs font-semibold tracking-[0.18em] text-blue-600;
+    }
 
-        a {
-          @apply space-y-5;
-        }
+    .contact-description {
+      @apply mt-2 max-w-lg text-sm leading-6 text-gray-600;
+    }
 
-        p {
-          @apply font-semibold text-sm text-white;
-        }
+    .contact-link {
+      @apply mt-6 flex items-center gap-4 rounded-xl bg-gray-900 p-4 text-white transition hover:-translate-y-0.5 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+
+      .contact-link-icon {
+        @apply flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/10;
+      }
+
+      .contact-link-label {
+        @apply flex flex-1 flex-col gap-1;
+      }
+
+      strong {
+        @apply text-sm font-semibold;
+      }
+
+      span span {
+        @apply text-xs text-gray-300;
+      }
+
+      .contact-link-arrow {
+        @apply text-gray-300 transition-transform;
+      }
+
+      &:hover .contact-link-arrow {
+        @apply translate-x-0.5 -translate-y-0.5;
       }
     }
   }
