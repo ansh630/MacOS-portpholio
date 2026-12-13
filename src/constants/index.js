@@ -186,19 +186,19 @@ const photosLinks = [
 const gallery = [
   {
     id: 1,
-    img: assetPath("images/gal1.png"),
+    img: assetPath("images/gal1.jpeg"),
   },
   {
     id: 2,
-    img: assetPath("images/gal2.png"),
+    img: assetPath("images/gal2.jpeg"),
   },
   {
     id: 3,
-    img: assetPath("images/gal3.png"),
+    img: assetPath("images/gal3.jpeg"),
   },
   {
     id: 4,
-    img: assetPath("images/gal4.png"),
+    img: assetPath("images/gal4.jpeg"),
   },
 ];
 
@@ -498,33 +498,25 @@ const ABOUT_LOCATION = {
   icon: assetPath("icons/info.svg"),
   kind: "folder",
   children: [
-   /* {
+    {
       id: 1,
       name: "me.png",
-      icon: assetPath("images/image.png"),
+      icon: assetPath("images/gal1.jpeg"),
       kind: "file",
       fileType: "img",
       position: "top-10 left-5",
-      imageUrl: assetPath("images/adrian.jpg"),
+      imageUrl: assetPath("images/gal1.jpeg"),
     },
     {
       id: 2,
       name: "casual-me.png",
-      icon: assetPath("images/image.png"),
+      icon: assetPath("images/gal2.jpeg"),
       kind: "file",
       fileType: "img",
       position: "top-28 right-72",
-      imageUrl: assetPath("images/adrian-2.jpg"),
+      imageUrl: assetPath("images/gal2.jpeg"),
     },
-    {
-      id: 3,
-      name: "conference-me.png",
-      icon: assetPath("images/image.png"),
-      kind: "file",
-      fileType: "img",
-      position: "top-52 left-80",
-      imageUrl: assetPath("images/adrian-3.jpeg"),
-    },
+   
     {
       id: 4,
       name: "about-me.txt",
@@ -535,12 +527,9 @@ const ABOUT_LOCATION = {
       subtitle: "Meet the Developer Behind the Code",
       image: assetPath("images/adrian.jpg"),
       description: [
-        "Hey! I’m Adrian 👋, a web developer who enjoys building sleek, interactive websites that actually work well.",
-        "I specialize in JavaScript, React, and Next.js—and I love making things feel smooth, fast, and just a little bit delightful.",
-        "I’m big on clean UI, good UX, and writing code that doesn’t need a search party to debug.",
-        "Outside of dev work, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
+        "Hi, I’m Anshuman—a multidisciplinary creative and developer specializing in video editing, graphic design, and web development. My work lives at the intersection of motion, visuals, and code. By combining these three disciplines, I help brands and creators take an idea from an initial visual concept to engaging video content and a fully functional, responsive website. Whether I’m cutting high-retention edits, designing standout graphics, or building clean user interfaces, my goal is to craft cohesive digital experiences that leave a lasting impression."
       ],
-    },*/
+    },
   ],
 };
 
