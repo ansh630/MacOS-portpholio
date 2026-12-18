@@ -131,10 +131,10 @@ const socials = [
   },
   {
     id: 2,
-    text: "Platform",
+    text: "iNSTAGRAM",
     icon: assetPath("icons/atom.svg"),
     bg: "#4bcb63",
-    link: "https://jsmastery.com/",
+    link: "https://www.instagram.com/anshuman16_05?knvt=MW9xeG9qcHk5ZG85MA==",
   },
   {
     //id: 3,
@@ -148,7 +148,7 @@ const socials = [
     text: "LinkedIn",
     icon: assetPath("icons/linkedin.svg"),
     bg: "#05b6f6",
-    link: "https://www.linkedin.com/company/javascriptmastery/posts/?feedView=all",
+    link: "www.linkedin.com/in/anshuman-mishra-002b8a20b",
   },
 ];
 
