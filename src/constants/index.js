@@ -480,6 +480,15 @@ const WORK_LOCATION = {
           href: assetPath("Video/Mudra Base.mp4"),
           position: "top-45 left-45",
         },
+        {
+          id: 6,
+          name: "Namya",
+          icon: assetPath("Video/Namya.png"),
+          kind: "file",
+          fileType: "video",
+          href: assetPath("Video/Namya.mp4"),
+          position: "top-45 left-85"
+        }
         
       ]
     },
