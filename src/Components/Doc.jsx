@@ -78,7 +78,7 @@ const Doc = () => {
                             <img src={assetPath(`images/${icon}`)} alt={name}
                                 loading='lazy'
                                 className={`dock-icon ${canOpen ? '' : 'opacity-60'}`} />
-                            {id === "game" && <span className="sm:hidden">Play Bubble Pop</span>}
+                            {id === "game" && <span className="sm:hidden">Play {name}</span>}
                         </button>
                     </div>
                 ))}

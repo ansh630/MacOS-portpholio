@@ -2,6 +2,7 @@ import dayjs from "dayjs"
 import { navIcons, navLinks } from "#constants"
 import useWindowStore from "#store/windows.js"
 import { assetPath } from "../utils/assets.js"
+import FullscreenButton from "./FullscreenButton.jsx"
 
 const Navbar = () => {
   const {openWindow } = useWindowStore();
@@ -22,7 +23,8 @@ const Navbar = () => {
     </div>
 
     <div>
-        <ul>
+        <FullscreenButton />
+        <ul className="max-md:hidden">
             {safeNavIcons.map(({ id, img }) => (
                 <li key={id}>
                     <img src={img || assetPath("icons/file.svg")} className="icon-hover" alt={`icon-${id}`} />

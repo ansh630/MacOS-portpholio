@@ -166,6 +166,7 @@ body {
 
     @media (width < 40rem) {
       bottom: max(env(safe-area-inset-bottom), 14px);
+      width: max-content;
       .dock-container { border-radius: 99px; padding: 5px 17px 5px 6px }
       .dock-button {
         @apply flex items-center gap-2 text-white text-sm font-semibold whitespace-nowrap;

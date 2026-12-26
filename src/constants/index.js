@@ -69,7 +69,7 @@ const dockApps = [
   },
   {
     id: "game",
-    name: "Bubble Pop",
+    name: "Meme Express",
     icon: "game.svg",
     canOpen: true,
   },

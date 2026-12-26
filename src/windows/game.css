@@ -1,241 +1,368 @@
-.bubble-game {
+.meme-game {
+  --ink: #1b1832;
+  --paper: #fff6e1;
+  --yellow: #ffda50;
+  --mint: #6df4c5;
+  --bar: clamp(40px, 6.6dvh, 56px);
   position: fixed;
   margin: auto;
-  isolation: isolate;
+  width: min(1080px, 96vw, (95dvh - var(--bar)) * 1.6);
+  max-width: 100vw;
+  max-height: 100dvh;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 16px/1.25 Georama, Arial, sans-serif;
+  border-radius: 18px;
+  box-shadow: 0 24px 90px #08082699, 0 0 0 2px #ffffff30;
   overflow: hidden;
-  width: min(700px, 94vw);
-  height: min(535px, 88dvh);
-  max-height: 96dvh;
-  max-width: 96vw;
-  padding: 0;
-  border: 1px solid #ddfaffaa;
-  border-radius: 28px;
-  color: white;
-  background: #064685 url("/images/reef.png") center / cover;
-  box-shadow: inset 0 1px 4px #e5ffffa8, inset 0 -2px 4px #6b9fff66, 0 22px 80px #03153888;
-  font-family: "Georama", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
   user-select: none;
-  container-type: size;
-}
-.bubble-game::backdrop {
-  background: #02163e55;
-  backdrop-filter: blur(7px);
-}
-.bubble-game[open] { animation: surface .32s cubic-bezier(.17,.82,.35,1.18) }
-.bubble-game button {
-  cursor: pointer;
-  touch-action: manipulation;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+
+  &::backdrop {
+    backdrop-filter: blur(9px);
+    background: #0f102895;
+  }
+  & :is(button, a) { cursor: pointer; touch-action: manipulation }
+  & button:disabled { cursor: default }
+  & :focus-visible { outline: 3px solid #418bfc; outline-offset: -2px }
+  & svg { flex-shrink: 0 }
+  & button, & a, & .meme-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+  }
 }
-.bubble-game button:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
-.game-hud {
-  position: absolute;
-  z-index: 3;
-  inset: 16px 16px auto;
+:fullscreen .meme-game {
+  width: min(100vw, (100dvh - var(--bar)) * 1.6);
+  border-radius: 0;
+}
+.meme-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 600;
+  height: var(--bar);
+  padding: 0 1.25%;
+  gap: 1%;
+  & h2 {
+    display: flex;
+    align-items: center;
+    gap: .22em;
+    font-size: clamp(16px, 2.4vw, 23px);
+    letter-spacing: -.04em;
+    font-weight: 900;
+    font-style: italic;
+    margin: 0 auto 0 .35em;
+  }
+  & h2 svg { margin-right: .2em; transform: skewX(-12deg); stroke-width: 2.6 }
+  & h2 svg, & em { color: var(--yellow) }
+  & span {
+    font-size: clamp(12px, 1.45vw, 15px);
+    margin-right: 1%;
+    color: #ece9ff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  & button {
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    &:hover { background: #ffffff29 }
+  }
 }
-.game-stat, .game-hud button, .game-hud time {
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  background: #002b618a;
-  backdrop-filter: blur(12px);
-  border: 1px solid #c7fdff63;
-  box-shadow: inset 0 1px 2px #e7ffff35, 0 3px 8px #07437730;
-  border-radius: 40px;
+
+.meme-stage {
+  position: relative;
+  aspect-ratio: 1.6;
+  container-type: inline-size;
 }
-.game-stat { padding-inline: 15px; margin-right: auto }
-.game-stat svg { color: #ffdf74; width: 19px }
-.game-hud time {
-  font-size: 21px;
+.meme-story, .meme-loading, .meme-puzzle { position: absolute; inset: 0 }
+.meme-studio { width: 100%; height: 100% }
+.meme-mobile-mail { display: none }
+.meme-screen {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 88px;
-}
-.game-hud .urgent { background: #9d2d4ad9 }
-.game-hud button { width: 42px }
-.game-hud button:hover { background: #01295ed1 }
-.game-hud button svg { width: 20px; height: 20px }
-.game-intro {
-  position: absolute;
-  inset: 0;
+  left: 38.3%;
+  top: 21.1%;
+  width: 56.55%;
+  height: 53.7%;
+  padding: 0 3.4cqw;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  text-shadow: 0 2px 8px #003265;
-  background: radial-gradient(ellipse at center, #003b6d33, transparent 75%);
+  gap: 2.2cqw;
+  font-size: 1.8cqw;
 }
-[data-phase="paused"] .game-intro {
-  background: #0025538f;
-  backdrop-filter: blur(8px);
+.meme-screen svg, .meme-tools svg, .meme-cta svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke-width: 2.5;
 }
-.game-intro h2 {
-  margin-top: 2cqh;
-  font-weight: 840;
-  font-size: min(14cqw, 14cqh);
-  letter-spacing: -.008em;
-  line-height: 1.12;
-  text-shadow: 0 .04em #97edff, 0 .09em #105793, 0 .13em .18em #0033638c;
-}
-.game-intro em {
-  color: #ffed8c;
-  font-style: normal;
-  text-shadow: 0 .04em #ffb252, 0 .09em #aa5228, 0 .13em .18em #0033638c;
-}
-.game-intro p {
-  font-size: clamp(15px, 3.5cqh, 20px);
-  line-height: 1.42;
-  margin-block: 3.6cqh 5cqh;
-  font-weight: 500;
-}
-.game-intro strong { color: #ffe582; font-weight: 750 }
-.game-start {
+.meme-status, .meme-sender, .meme-actions, .meme-actions > span {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 0 32px;
-  min-height: clamp(46px, 11cqh, 60px);
+  gap: .55em;
+}
+.meme-status {
+  color: var(--mint);
+  letter-spacing: .11em;
+  font-size: .83em;
+  font-weight: 850;
+  text-transform: uppercase;
+  & svg { animation: meme-ring 1s ease-in-out 2 }
+  & span {
+    margin-left: auto;
+    font-weight: 550;
+    letter-spacing: 0;
+    color: #dbdaf5;
+    text-transform: none;
+  }
+}
+.meme-message {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.45cqw 2cqw 1.9cqw;
+  border-radius: .25em 1em 1em 1em;
+  box-shadow: 0 .35cqw #aa98d8;
+  transform-origin: 0 0;
+  animation: meme-pop .45s .12s backwards;
+  & p { font-weight: 600; line-height: 1.33; font-size: 1.07em }
+}
+.meme-sender {
+  color: #665579;
+  margin-bottom: .52em;
+  font-size: .85em;
+  & strong { color: var(--ink); font-weight: 850; font-size: 1.3em }
+  & span {
+    border-radius: 50%;
+    border: .12em solid;
+    padding: .38em;
+    color: var(--ink);
+  }
+}
+.meme-actions {
+  justify-content: space-between;
+  font-weight: 650;
+  & > span, & a { font-size: .95em; color: #e7e4ff }
+  & a:hover { text-decoration: underline }
+}
+.meme-cta {
+  font-size: 1.08em;
+  padding: .62em 1.15em;
+  background: var(--yellow);
+  color: var(--ink);
+  border: .12em solid var(--ink);
   border-radius: 99px;
-  border: 2px solid #d7ffffb8;
-  background: linear-gradient(#c6fff5, #5af1ea 48%, #18dad9);
-  color: #003d66;
-  font-size: clamp(18px, 4cqh, 22px);
-  font-weight: 750;
-  letter-spacing: -.025em;
-  box-shadow: inset 0 3px 5px #fff9, 0 5px #009fae, 0 10px 24px #00174473;
-  transition: translate .18s, filter .18s;
+  box-shadow: 0 .17em #d97b36;
+  font-weight: 850;
+  transition: background .2s, translate .2s;
+  &:hover { background: #ffe787; translate: 0 -.1em }
+  &:active { translate: 0 .13em; box-shadow: none }
 }
-.game-start svg { width: 20px }
-.game-start:hover { translate: 0 -2px; filter: brightness(1.08) }
-.game-start:active { translate: 0 3px }
-.game-intro small { font: 500 13px/1.3 system-ui, sans-serif; margin-top: 4.4cqh; color: #dcf8ff }
-.bubble-art {
+
+.meme-puzzle {
+  display: grid;
+  grid-template-columns: repeat(2, 44cqw);
+  grid-template-rows: 9.25cqw 44cqw 9.25cqw;
+  place-content: center;
+  place-items: center;
+  column-gap: 4.7cqw;
+  font-size: 1.85cqw;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#bf8a532e .1cqw, transparent .12cqw);
+  background-size: 1.2cqw 1.2cqw;
+}
+.meme-tools {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  width: 100%;
+  & strong { font-weight: 900; font-size: 1.45em; letter-spacing: -.03em }
+  & span { font-size: .92em; font-weight: 650; color: #655474; margin-right: auto }
+  & button {
+    background: white;
+    border-radius: 99px;
+    border: .12em solid;
+    padding: .45em .85em;
+    box-shadow: 0 .13em var(--ink);
+    font-weight: 750;
+    font-size: .96em;
+    &:hover, &[aria-pressed="true"] { background: var(--yellow) }
+    &:active { transform: translateY(.1em) }
+  }
+}
+.meme-board, .meme-tray {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1.1cqw;
+  box-shadow: 0 0 0 .32cqw var(--ink), 0 .45cqw 0 .33cqw var(--ink);
+}
+.meme-board {
   position: relative;
-  height: 15cqh;
-  width: 32cqh;
-  max-width: 58cqw;
-}
-.bubble-art .orb { position: absolute; width: 32%; left: 2%; top: 21%; animation: bob 3.2s ease-in-out infinite }
-.bubble-art .orb:nth-child(2) { width: 45%; top: -14%; left: 32%; animation-delay: -1s }
-.bubble-art .orb:last-child { width: 20%; left: 79%; top: 45%; animation-delay: -1.6s }
-.orb {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  width: var(--size);
-  min-width: min(44px, 95%);
-  border-radius: 50%;
-  border: 1px solid #d4ffffec;
-  background:
-    radial-gradient(ellipse 15% 9% at 33% 16%, white, #fff8 38%, transparent 75%),
-    radial-gradient(circle at 19% 29%, white 2%, transparent 4%),
-    radial-gradient(ellipse 44% 16% at 57% 88%, #fbdeffad, transparent 80%),
-    radial-gradient(circle at 46% 48%, #9ef5ff0a 30%, #61daff49 54%, #ccfaffb0 68%, #b7fbff);
-  box-shadow: inset 3px 4px 6px #ebffffcb, inset -4px -6px 9px #ec94f694,
-    inset 1px -6px 7px #40faffbf, 0 3px 12px #1267b569, 0 0 9px #9fedff45;
-}
-.orb.gold {
-  border-color: #fff4a9;
-  background-color: #ffaf24;
-  box-shadow: inset 3px 5px 7px #ffffae, inset -5px -7px 10px #fc6a08a8,
-    inset 0 -3px 3px #ffef74, 0 0 20px #ffca578f;
-  color: #fff4b2;
-}
-.orb.gold svg { width: 51%; height: 51%; filter: drop-shadow(0 2px 1px #df6407c7) }
-.bubble-field {
-  position: absolute;
-  inset: 62px 2% 36px;
+  background: white;
   overflow: hidden;
-  container-type: size;
-  touch-action: none;
-  mask-image: linear-gradient(transparent, black 6% 94%, transparent);
+  & svg { width: 100% }
 }
-.rising {
-  position: absolute;
-  top: 0;
+.meme-fit {
+  opacity: 0;
+  fill: var(--mint);
+  stroke: var(--mint);
+  stroke-width: 8;
+  animation: meme-fit .38s ease-out;
+}
+.meme-targets, .meme-tray {
   display: grid;
-  place-items: center;
-  width: min(18cqw, 86px, 28cqh);
-  aspect-ratio: 1;
-  translate: -50% 0;
-  animation: rise linear forwards;
-  pointer-events: none;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--columns), minmax(0, 1fr));
 }
-.rising .orb { pointer-events: auto }
-.rising .orb:hover { filter: brightness(1.18) }
-[data-phase="paused"] .rising, .rising.popped { animation-play-state: paused }
-.burst {
-  color: #fff8be;
-  font-size: 25px;
-  font-weight: 800;
-  text-shadow: 0 2px 4px #065580;
-  animation: earn .38s ease-out forwards;
-}
-.burst::before {
-  content: "";
+.meme-targets {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 3px dotted #d2ffff;
-  animation: splash .33s ease-out forwards;
+  & button:enabled:hover { background: #ffcb411f }
 }
-.lane-keys {
-  position: absolute;
-  inset: auto 2% 12px;
-  display: flex;
-  justify-content: space-around;
+.meme-tray {
+  background: #c7baff;
+  padding: 2%;
+  & button {
+    touch-action: none;
+    border-radius: 12%;
+    cursor: grab;
+    &:enabled:hover:not([aria-pressed="true"]) { background: #ffffff52 }
+    &[aria-pressed="true"] { background: var(--yellow) }
+    &:disabled { color: #34226180 }
+    &:disabled svg { width: 26%; height: auto }
+    &:enabled svg {
+      filter: drop-shadow(0 .3cqw 0 #341e5a66);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: transform .15s;
+    }
+    &:enabled:hover svg { transform: translateY(-2%) scale(1.05) }
+  }
+}
+.meme-drag {
+  position: fixed;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 5px 6px #271e4266);
   pointer-events: none;
 }
-.lane-keys kbd {
-  border-radius: 6px;
-  border: 1px solid #ffffff70;
-  background: #00234a80;
-  width: 24px;
+.meme-instruction {
+  grid-column: 1 / -1;
+  font-weight: 650;
   text-align: center;
-  font: 600 13px/21px system-ui, sans-serif;
+  &[data-miss="true"] { color: #b32436; animation: meme-shake .3s }
 }
-@keyframes surface { from { opacity: 0; transform: translateY(20px) scale(.94) } }
-@keyframes rise {
-  0% { transform: translate(0, 100cqh) }
-  25% { transform: translate(7%, calc(75cqh - 25%)) }
-  70% { transform: translate(-7%, calc(30cqh - 70%)) }
-  100% { transform: translate(0, -100%) }
+.meme-delivery {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 2cqw;
+  animation: meme-pop .4s;
+  & span {
+    width: 10cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--mint);
+    display: grid;
+    place-items: center;
+    border: .35cqw solid;
+    box-shadow: 0 .35cqw var(--ink);
+  }
+  & strong { font-size: 3.9cqw; font-weight: 900; letter-spacing: -.04em; font-style: italic }
+  & .meme-cta { font-size: 1.24em }
 }
-@keyframes bob { 50% { transform: translateY(10%) } }
-@keyframes earn { to { opacity: 0; transform: translateY(-23px) } }
-@keyframes splash { to { opacity: 0; transform: scale(1.45) } }
-@keyframes still { from { opacity: .99 } to { opacity: 1 } }
-@media (pointer: coarse) {
-  .game-intro small span, .lane-keys { display: none }
-  .bubble-field { bottom: 6px }
+.meme-route {
+  width: 25cqw;
+  border-bottom: .3cqw dashed;
+  & svg { width: 5cqw; height: 5cqw; animation: meme-drive 1.5s ease-in-out both }
 }
-@media (max-width: 450px), (max-height: 480px) {
-  .game-hud { inset: 10px 10px auto; gap: 5px }
-  .game-stat { padding-inline: 10px }
-  .game-stat span { display: none }
-  .game-hud time { font-size: 17px; width: 64px }
-  .game-hud button, .game-stat, .game-hud time { height: 38px }
-  .game-hud button { width: 38px }
-  .bubble-field { top: 51px }
+
+@keyframes meme-pop {
+  from { transform: scale(.7); opacity: 0 }
+  65% { transform: scale(1.025) }
 }
-@media (max-height: 480px) {
-  .bubble-art { display: none }
-  .game-intro { padding-top: 24px }
+@keyframes meme-fit {
+  from { opacity: .65 }
+  to { opacity: 0 }
+}
+@keyframes meme-ring {
+  15%, 45% { transform: rotate(-14deg) }
+  30%, 60% { transform: rotate(14deg) }
+}
+@keyframes meme-shake {
+  20%, 60% { transform: translateX(-4px) }
+  40%, 80% { transform: translateX(4px) }
+}
+@keyframes meme-drive {
+  to { transform: translateX(400%) }
+}
+
+@media (aspect-ratio > 11/10) and ((height < 530px) or (width < 740px)) {
+  .meme-game { width: min(98vw, (99dvh - var(--bar)) * 1.6) }
+  .meme-screen { padding: 0 2.2cqw; gap: 1.5cqw; font-size: 2.25cqw }
+  .meme-message { padding: 1.1cqw 1.6cqw 1.4cqw }
+  .meme-puzzle { font-size: 2.45cqw }
+  .meme-tools button { padding: .6em .85em }
+  .meme-tools strong { font-size: 1.22em }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .meme-game, :fullscreen .meme-game {
+    --ratio: 1.55;
+    width: min(96vw, (96dvh - var(--bar)) / var(--ratio), 660px);
+  }
+  .meme-stage { aspect-ratio: 1 / 1.36 }
+  .meme-stage:has(.meme-puzzle) { aspect-ratio: 1 / var(--ratio) }
+  .meme-studio { height: auto }
+  .meme-mobile-mail {
+    display: block;
+    width: 15%;
+    height: auto;
+    position: absolute;
+    left: 59%;
+    top: 11%;
+    color: var(--mint);
+    animation: meme-ring 1s ease-in-out 2;
+  }
+  .meme-screen {
+    position: static;
+    height: calc(100% - 62.5cqw);
+    width: 100%;
+    padding: 0 5cqw;
+    gap: 4cqw;
+    font-size: 4cqw;
+  }
+  .meme-message { padding: 3.4cqw 4cqw; box-shadow: 0 .7cqw #aa98d8 }
+  .meme-puzzle {
+    grid-template-columns: 92cqw;
+    grid-template-rows: 17cqw 1fr 1fr 14cqw;
+    row-gap: 3cqw;
+    font-size: 3.75cqw;
+  }
+  .meme-tools {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 .6em;
+    & strong { font-size: 1.1em }
+    & span { grid-column: 1 }
+    & button { grid-row: 1 / 3; padding: .65em .7em }
+    & button:first-of-type { grid-column: 2 }
+    & button:last-of-type { grid-column: 3 }
+  }
+  .meme-board, .meme-tray { width: auto; height: 100%; min-height: 0; border-radius: 2cqw }
+  .meme-tray { padding: 0 }
+  .meme-instruction { align-self: start; font-size: .95em }
+  .meme-delivery { gap: 4cqw }
+  .meme-delivery span { width: 17cqw }
+  .meme-delivery strong { font-size: 8cqw }
+}
+@media (max-aspect-ratio: 54/100) {
+  .meme-game, :fullscreen .meme-game { --ratio: 1.85 }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bubble-game[open], .bubble-art .orb, .burst::before { animation: none }
-  .game-start { transition: none }
-  .rising { animation-name: still; top: var(--height) }
-  .burst { animation-name: still }
+  .meme-game * { transition: none !important; animation: none !important }
 }
