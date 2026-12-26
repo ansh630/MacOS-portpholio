@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="base" x1=".25" y1="0" x2=".77" y2="1">
+      <stop stop-color="#78fafc"/><stop offset=".46" stop-color="#537bfa"/>
+      <stop offset=".8" stop-color="#9848f4"/><stop offset="1" stop-color="#fb81da"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="white" stop-opacity=".82"/><stop offset=".46" stop-color="white" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#c4b4ff"/>
+    </linearGradient>
+    <linearGradient id="pad" x2=".2" y2="1">
+      <stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#d4e6ff"/>
+    </linearGradient>
+    <path id="controller" d="M37 42Q43 37 55 41Q64 44 73 41Q84 37 91 42C101 49 111 84 101 91Q93 97 81 83Q76 77 71 77H57Q52 77 47 83Q35 97 27 91C17 84 27 49 37 42Z"/>
+  </defs>
+  <rect x="10" y="11" width="108" height="108" rx="26" fill="#211790" opacity=".55"/>
+  <rect x="10" y="9" width="108" height="108" rx="26" fill="url(#base)" stroke="url(#glass)" stroke-width="2"/>
+  <path d="M13 43Q11 12 41 12H87Q115 12 115 41C86 18 41 77 13 43Z" fill="url(#glass)" opacity=".35"/>
+  <use href="#controller" fill="#3021a8" fill-opacity=".45" y="4"/>
+  <use href="#controller" fill="url(#pad)" stroke="white" stroke-width="1.5"/>
+  <path d="M37 60H55M46 51V69" stroke="#323675" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="76" cy="63" r="5" fill="#7245df"/>
+  <circle cx="88" cy="54" r="5" fill="#f85588"/>
+</svg>

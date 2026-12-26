@@ -1,31 +1,33 @@
 ﻿import { useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
+import { assetPath } from "../utils/assets.js"
 
 gsap.registerPlugin(useGSAP)
 
 const FONT_WEIGHTS = {
-  subtitle: { min: 100, max: 400, default: 100 },
-  title: { min: 400, max: 900, default: 400 },
+  subtitle: { min: 375, max: 650 },
+  name: { min: 560, max: 820 },
+  title: { min: 530, max: 900 },
 }
 
-const renderText = (text, className, baseWeight = 400) => {
+const renderText = (text, type) => {
   return [...text].map((char, index) => (
     <span
       key={`${char}-${index}`}
-      className={`${className} inline-block`}
-      style={{ fontVariationSettings: `"wght" ${baseWeight}` }}
+      className="inline-block"
+      data-weight={type}
+      style={{ fontVariationSettings: `"wght" ${FONT_WEIGHTS[type].min}` }}
     >
       {char === " " ? "\u00A0" : char}
     </span>
   ))
 }
 
-const setupTextHover = (container, type) => {
+const setupTextHover = (container) => {
   if (!container) return () => {}
 
   const letters = [...container.querySelectorAll("span")]
-  const { min, max, default: base } = FONT_WEIGHTS[type] ?? FONT_WEIGHTS.title
 
   const animateLetter = (letter, weight, duration = 0.25) => {
     gsap.to(letter, {
@@ -40,6 +42,7 @@ const setupTextHover = (container, type) => {
     const mouseX = event.clientX
 
     letters.forEach((letter) => {
+      const { min, max } = FONT_WEIGHTS[letter.dataset.weight]
       const { left, width } = letter.getBoundingClientRect()
       const distance = Math.abs(mouseX - (left + width / 2))
       const intensity = Math.exp(-(distance ** 2) / 20000)
@@ -49,7 +52,7 @@ const setupTextHover = (container, type) => {
   }
 
   const handleMouseLeave = () => {
-    letters.forEach((letter) => animateLetter(letter, base, 0.3))
+    letters.forEach((letter) => animateLetter(letter, FONT_WEIGHTS[letter.dataset.weight].min, 0.3))
   }
 
   container.addEventListener("mousemove", handleMouseMove)
@@ -69,8 +72,8 @@ const Welcome = () => {
 
   useGSAP(
     () => {
-      const cleanupTitle = setupTextHover(titleRef.current, "title")
-      const cleanupSubtitle = setupTextHover(subtitleRef.current, "subtitle")
+      const cleanupTitle = setupTextHover(titleRef.current)
+      const cleanupSubtitle = setupTextHover(subtitleRef.current)
 
       return () => {
         cleanupTitle()
@@ -84,17 +87,24 @@ const Welcome = () => {
     <section
       id="welcome"
       ref={sectionRef}
-      className="min-h-screen flex flex-col items-center justify-center text-white"
+      className="font-georama whitespace-nowrap"
     >
-      <p ref={subtitleRef}>
-        {renderText("Hey, I am Anshuman! Welcome to my", "text-3xl font-georama", 100)}
+      <img
+        src={assetPath("images/gal1.jpeg")}
+        alt="Anshuman Mishra"
+        className="mb-[min(1.5rem,4dvh)] size-[clamp(3rem,12dvh,8.75rem)] rounded-full border-[3px] border-white object-cover shadow-xl"
+      />
+      <p ref={subtitleRef} className="text-[min(1.875rem,5vw,6dvh)] leading-tight">
+        {renderText("Hey, I am ", "subtitle")}
+        <strong>{renderText("Anshuman", "name")}</strong>
+        {renderText("! Welcome to my", "subtitle")}
       </p>
 
       <h1
         ref={titleRef}
-        className="mt-7 w-fit transition-transform duration-300 hover:scale-105"
+        className="mt-[min(1.75rem,4dvh)] w-fit text-[min(8rem,20vw,20dvh)] leading-none italic transition-transform duration-300 hover:scale-105"
       >
-        {renderText("Portfolio", "text-9xl italic font-georama", 400)}
+        {renderText("Portfolio", "title")}
       </h1>
     </section>
   )
